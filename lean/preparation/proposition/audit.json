@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty configuration is excluded by the stated positive count. For a singleton the sums have no terms and the sole equilibrium vertex is the origin.",
+      "clause": "vortex-count",
+      "conclusion": "The symmetry conclusion ranges over every configuration of each permitted size, including sizes outside the illustrative four-vortex discussion.",
+      "definitions": "The positive natural count and its finite index type model the finite list of vortex labels in Section Two of the paper.",
+      "dependencies": "Finite indices and natural numbers are supplied by Mathlib. No existence or classification theorem about vortex equilibria is assumed.",
+      "hypotheses": "The strict positivity hypothesis ensures that the list represents a configuration with at least one vortex.",
+      "nonvacuity": "The four-vortex square on page five of the paper gives a concrete admissible count and a genuine equilibrium.",
+      "quantifiers": "The source labels the vortices from one through their total number, and the conjecture quantifies over all fixed points of that system. Lean universally quantifies every positive natural count.",
+      "scope_and_credit": "Barry and Kevrekidis state Conjecture Three dot Two without a numerical restriction in the conjecture sentence. Proposition Three dot Three explicitly specifies four vortices separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Higher integer charge magnitudes are allowed. A vortex at the origin is permitted, and injectivity allows at most one vortex there.",
+      "clause": "positions-and-charges",
+      "conclusion": "The requested symmetry is a property of the geometric positions. A reflected position may have any permitted charge, as the conjecture does not require preservation of charge.",
+      "definitions": "The integer-valued charge function gives the signed topological charge. Two real coordinate functions encode each planar point in the source equations.",
+      "dependencies": "Injectivity makes every distance denominator in the off-diagonal interaction nonzero. Coercion of the integer charge into the real-valued velocity equations is faithful.",
+      "hypotheses": "Charge is nonzero and the combined coordinate map is injective. Distinctness concerns the ordered coordinate pair, allowing different vortices to share either individual coordinate.",
+      "nonvacuity": "The example on page seven explicitly uses a doubly charged central vortex surrounded by four vortices of charge negative one, so the allowed charge domain has an application in the source.",
+      "quantifiers": "Each charge assignment and each pair of real coordinate assignments are universally quantified, with pointwise nonzero charge and pairwise distinct locations imposed as antecedents.",
+      "scope_and_credit": "Section Two gives the charge and position model. Section Three subsection Three explicitly considers a central charge of two, and the alternating charge restriction in Section Four subsection One is introduced only for that later family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative frequencies lie outside this positive-frequency model. The value of one half used for the square is included.",
+      "clause": "precession-and-interaction",
+      "conclusion": "Symmetry is sought for each permitted common frequency after both Cartesian velocities have been required to vanish.",
+      "definitions": "The frequency is a constant real parameter in both source velocity equations. The fixed interaction parameter of two cancels the factor of one half there.",
+      "dependencies": "The Lean field is written directly with the interaction coefficient simplified to one. No frequency-dependent trapping term or derivative is introduced.",
+      "hypotheses": "Positivity accords with the physical frequency in the paper and the positive-frequency radial scaling on page nine. Stationary velocities are evaluated at that common value.",
+      "nonvacuity": "The source supplies equilibria at frequency one half and at frequency one, so the positive-frequency restriction allows explicit stationary configurations.",
+      "quantifiers": "Every positive real value of the single shared precession parameter is quantified for each positive vortex count.",
+      "scope_and_credit": "Equations One and Two on page three set the interaction parameter to two, page four fixes the constant-frequency setting and page nine discusses scaling with frequency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal squared distance is zero by definition. The subsequent sums omit the diagonal, so all divisions are by positive real numbers.",
+      "clause": "distance",
+      "conclusion": "Both stationary velocity equations use the same squared separation in their interaction denominators, preserving the source point-vortex field.",
+      "definitions": "The definition is the sum of the squares of the two real Cartesian coordinate differences, exactly the squared Euclidean norm in the source.",
+      "dependencies": "Only real arithmetic and the previously required injectivity are needed to justify the denominators. Totalized real division in Lean agrees with ordinary division on this domain.",
+      "hypotheses": "Different indices have different coordinate pairs by injectivity, so their squared distance is strictly positive when used as a denominator.",
+      "nonvacuity": "For example, the square in the source has positive separation between every two distinct vertices, including opposite vertices.",
+      "quantifiers": "A real squared distance is defined for each ordered pair of indices, uniformly for every charge and coordinate assignment in the conjecture.",
+      "scope_and_credit": "The denominator is the squared distance in the original equations on page three. The frozen manuscript names this squared quantity directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton both finite sums are empty. For any larger count the erased self index prevents division by the diagonal squared distance.",
+      "clause": "stationary-velocities",
+      "conclusion": "The antecedent expresses a genuine stationary fixed point of the original two equations, giving precisely the configurations for which central symmetry is conjectured.",
+      "definitions": "The first velocity uses the negative charge-frequency y term and the negative charge-weighted y-difference interactions. The second velocity has the positive x counterparts.",
+      "dependencies": "The finite sum over the universe with the current index erased implements the original sum over every other vortex. The integer charges are coerced to real numbers.",
+      "hypotheses": "Both components must equal zero for every vortex, with each interaction sum taken over all other indices and using the squared distance defined earlier.",
+      "nonvacuity": "The paper exhibits a dipole and a square as equilibria at positive frequencies. Hence satisfying all the stationary equations is possible.",
+      "quantifiers": "The conjunctive zero-velocity condition is universal in the vortex index and applies to each of the two Cartesian components simultaneously.",
+      "scope_and_credit": "These are Equations One and Two on page three with the chosen interaction parameter of two, and the constant frequency assumption on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An origin vortex can witness its own reflection. A non-origin vortex requires a distinct opposite vortex. The conclusion imposes no artificial even-count requirement.",
+      "clause": "central-symmetry",
+      "conclusion": "The Lean proposition asserts exactly that every fixed point has the geometric symmetry asserted by Conjecture Three dot Two. Its negation would express the existence of a counterexample.",
+      "definitions": "Central symmetry about the origin means closure of the finite location set under simultaneous negation of the two Cartesian coordinates. Negation is an involution, so closure yields equality with the reflected set.",
+      "dependencies": "The witness is an index in the original finite configuration. Simultaneous coordinate equalities express the geometric reflection without requiring a permutation supplied separately.",
+      "hypotheses": "The conclusion is conditional on the positive count, positive constant frequency, nonzero integer charges, distinct positions and both stationary velocity equations.",
+      "nonvacuity": "The mathematical claim has admissible fixed-point inputs, including the centrally symmetric square on page five. A universal condition over fixed points therefore has genuine examples to test.",
+      "quantifiers": "For each index in each admissible fixed-point configuration there must exist an index whose two coordinates are the negatives of the original two coordinates. The witness may depend on the index.",
+      "scope_and_credit": "Anna M. Barry and P. G. Kevrekidis are the authors of the independently numbered conjecture on page five. The team spectral result for Conjecture Four dot Four concerns another question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e9c38171cb6ae9ddeda0cdeadc0e90c595e14599bdcbe46a11af39596a1f4f2",
+  "repository": "lean4human/L4H-20261211-052141-6194-CentralSymmetryOfPointVortexEquilibria",
+  "reviewer_operation": "site-review-KkrpGnbf7WxruMUmpct0AmXsvS2jfYYL6L-2sYKVej0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full conjecture sentence on page five quantifies over all fixed points of the first two equations. Section Two supplies both Cartesian equations, the fixed interaction coefficient and constant precession model. The frozen manuscript expands these into positive finite count, positive common frequency, nonzero signed integral charges, distinct planar locations, squared separations, simultaneous zero velocities and the universal existence of reflected locations. Every one of these requirements is accounted for by an exact manuscript excerpt and a corresponding literal Lean fragment. The discussion of four-vortex classification uses the conjecture as a premise, and the paper only introduces the alternating unit charge hypothesis in the later polygon section. The independent conjecture is preserved in its original affirmative direction so that either a proof or a disproof can settle it.",
+  "source_digest": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163",
+  "target_id": "proposition"
+}

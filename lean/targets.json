@@ -24,6 +24,30 @@
           "value": "该猜想询问平衡条件是否迫使整个点涡构型关于原点中心对称。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty configuration is outside the stated positive count. The singleton case uses empty sums and has its only stationary position at the origin. A vortex at the origin may be its own reflection, while a non-origin point requires an opposite location.",
+        "correspondence": {
+          "conclusion": "Every vortex position has its negative position among the vortex locations, expressing the original geometric central symmetry conjecture as a universal assertion.",
+          "correspondence": "Finite indices enumerate the same vortices as the paper. The squared-distance expression and both signed velocity formulas match the manuscript and the two source equations after the coefficient is simplified. Reflection is encoded by simultaneous coordinate equalities.",
+          "definitions": "Section Two defines the signed point-vortex positions and Cartesian velocities. The two equations use the Euclidean distance squared and interaction parameter two. The constant precession setting is stated on page four.",
+          "hypotheses": "The target uses any positive finite vortex count, positive constant precession frequency, nonzero integer topological charges and pairwise distinct real planar locations. Both components vanish at each vortex.",
+          "reviewer": "site-review-KkrpGnbf7WxruMUmpct0AmXsvS2jfYYL6L-2sYKVej0",
+          "scope": "Conjecture Three dot Two is independently numbered. The conjecture sentence uses all fixed points, the subsequent four-vortex proposition states its size restriction separately, and the source later admits higher charge magnitudes. The later alternating charge hypothesis belongs to the polygon and collinear analysis.",
+          "source_statement": "The second arXiv version dated June 2013 states Conjecture Three dot Two on page five as follows. All fixed points of the first two equations are symmetric about the origin."
+        },
+        "dependencies": "The target only imports Mathlib and formulates the original equations and geometric property directly. It assumes neither the conjecture nor the later spectral and collinear conjectures. Distinct positions guarantee that ordinary real division is used on nonzero denominators.",
+        "domains": "The count is a positive natural number. Charges are nonzero integers, frequency and position coordinates are real, frequency is positive, and positions are pairwise distinct. The interaction denominator is positive at every included pair.",
+        "evidence": {
+          "audit_sha256": "a5057edf7296caa49937f703bd0b10b148856413a356c96d4a917cd8bd4b26cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e9c38171cb6ae9ddeda0cdeadc0e90c595e14599bdcbe46a11af39596a1f4f2"
+        },
+        "nonvacuity": "The square with two positive and two negative unit charges at frequency one half is explicitly a fixed point on page five. The higher charge example in the following section also confirms that the source considers nontrivial permitted configurations.",
+        "preparer": "site-publication-f1845c180fcb57c93f09c0f09cec501833c8e2cf",
+        "reviewer": "site-review-KkrpGnbf7WxruMUmpct0AmXsvS2jfYYL6L-2sYKVej0",
+        "source_sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163",
+        "target_digest": "d72a4848fb59dedfd9a1552a703a75bfd8b4bb7afcfb3c26e46b791557c2aae1"
+      },
       "source": {
         "authors": [
           "Anna M. Barry",
@@ -35,7 +59,7 @@
         "revision": "f1845c180fcb57c93f09c0f09cec501833c8e2cf",
         "sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d72a4848fb59dedfd9a1552a703a75bfd8b4bb7afcfb3c26e46b791557c2aae1"
     }
   }
