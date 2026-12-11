@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be any positive integer.",
+      "id": "vortex-count",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_j,y_j)\\in\\mathbb{R}^2$, for $j=1,\\ldots,N$, be pairwise distinct point vortex positions with nonzero integer charges $S_j$. The paper includes vortices of higher charge magnitude.",
+      "id": "positions-and-charges",
+      "lean_fragment": "∀ (charge : Fin n → ℤ) (x y : Fin n → ℝ),\n        (∀ j, charge j ≠ 0) →\n        Function.Injective (fun j => (x j, y j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Omega>0$ be the constant precession frequency and take $b=2$ as in the paper.",
+      "id": "precession-and-interaction",
+      "lean_fragment": "∀ omega : ℝ, 0 < omega →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_{jk}=(x_j-x_k)^2+(y_j-y_k)^2$.",
+      "id": "distance",
+      "lean_fragment": "let distanceSquared (j k : Fin n) : ℝ := (x j - x k) ^ 2 + (y j - y k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An equilibrium means that for every $j=1,\\ldots,N$ both right-hand sides of the equations of motion vanish:\n$$\n-S_j\\Omega y_j-\\sum_{\\substack{1\\le k\\le N\\\\k\\ne j}}\\frac{S_k(y_j-y_k)}{d_{jk}}=0,\n\\qquad\nS_j\\Omega x_j+\\sum_{\\substack{1\\le k\\le N\\\\k\\ne j}}\\frac{S_k(x_j-x_k)}{d_{jk}}=0.\n$$",
+      "id": "stationary-velocities",
+      "lean_fragment": "(∀ j : Fin n,\n          (-(charge j : ℝ) * omega * y j -\n            (Finset.univ.erase j).sum (fun k =>\n              (charge k : ℝ) * (y j - y k) / distanceSquared j k) = 0) ∧\n          ((charge j : ℝ) * omega * x j +\n            (Finset.univ.erase j).sum (fun k =>\n              (charge k : ℝ) * (x j - x k) / distanceSquared j k) = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether every equilibrium described below is centrally symmetric about the origin, as conjectured by Barry and Kevrekidis. In other words, must every vortex index $j$ have an index $k$ satisfying $(x_k,y_k)=(-x_j,-y_j)$?",
+      "id": "central-symmetry",
+      "lean_fragment": "∀ j : Fin n, ∃ k : Fin n, x k = -x j ∧ y k = -y j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1845c180fcb57c93f09c0f09cec501833c8e2cf",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses each finite configuration with signed nonzero charges, distinct planar positions and vanishing Cartesian velocities, and asks whether every vortex has its reflected position in the configuration.",
+      "credit": "Anna M. Barry and P. G. Kevrekidis posed this conjecture in Section Three, subsection Two, of their paper published in 2013.",
+      "motivation": "The point-vortex model for a Bose-Einstein condensate raises the question of whether stationarity forces central symmetry of every configuration about the trapping center.",
+      "statement": "Determine whether every equilibrium described below is centrally symmetric about the origin, as conjectured by Barry and Kevrekidis. In other words, must every vortex index $j$ have an index $k$ satisfying $(x_k,y_k)=(-x_j,-y_j)$?",
+      "title": "Central symmetry of point vortex equilibria"
+    },
+    "zh": {
+      "contribution": "形式化目标逐一量化有限个带非零整数电荷的点涡，要求实平面上的位置两两不同且两个速度分量均消失，并询问每个点涡的反向位置是否也属于该构型。",
+      "credit": "安娜·巴里与帕纳约蒂斯·凯夫雷基迪斯在二〇一三年的论文第三节第二小节中提出该猜想。",
+      "motivation": "玻色–爱因斯坦凝聚体的点涡模型引出一个几何问题：平衡条件是否迫使所有构型关于陷阱中心呈中心对称。",
+      "statement": "巴里和凯夫雷基迪斯猜想，下述系统的每个平衡构型都关于原点中心对称。这个猜想是否成立？也就是说，对每个点涡的指标 $j$，是否都存在指标 $k$，使得 $(x_k,y_k)=(-x_j,-y_j)$？",
+      "title": "点涡平衡构型的中心对称性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052141-6194-CentralSymmetryOfPointVortexEquilibria",
+  "review_scope": {
+    "boundary_cases": "The empty configuration is outside the stated positive count. The singleton case uses empty sums and has its only stationary position at the origin. A vortex at the origin may be its own reflection, while a non-origin point requires an opposite location.",
+    "correspondence": {
+      "conclusion": "Every vortex position has its negative position among the vortex locations, expressing the original geometric central symmetry conjecture as a universal assertion.",
+      "correspondence": "Finite indices enumerate the same vortices as the paper. The squared-distance expression and both signed velocity formulas match the manuscript and the two source equations after the coefficient is simplified. Reflection is encoded by simultaneous coordinate equalities.",
+      "definitions": "Section Two defines the signed point-vortex positions and Cartesian velocities. The two equations use the Euclidean distance squared and interaction parameter two. The constant precession setting is stated on page four.",
+      "hypotheses": "The target uses any positive finite vortex count, positive constant precession frequency, nonzero integer topological charges and pairwise distinct real planar locations. Both components vanish at each vortex.",
+      "reviewer": "site-review-KkrpGnbf7WxruMUmpct0AmXsvS2jfYYL6L-2sYKVej0",
+      "scope": "Conjecture Three dot Two is independently numbered. The conjecture sentence uses all fixed points, the subsequent four-vortex proposition states its size restriction separately, and the source later admits higher charge magnitudes. The later alternating charge hypothesis belongs to the polygon and collinear analysis.",
+      "source_statement": "The second arXiv version dated June 2013 states Conjecture Three dot Two on page five as follows. All fixed points of the first two equations are symmetric about the origin."
+    },
+    "dependencies": "The target only imports Mathlib and formulates the original equations and geometric property directly. It assumes neither the conjecture nor the later spectral and collinear conjectures. Distinct positions guarantee that ordinary real division is used on nonzero denominators.",
+    "domains": "The count is a positive natural number. Charges are nonzero integers, frequency and position coordinates are real, frequency is positive, and positions are pairwise distinct. The interaction denominator is positive at every included pair.",
+    "nonvacuity": "The square with two positive and two negative unit charges at frequency one half is explicitly a fixed point on page five. The higher charge example in the following section also confirms that the source considers nontrivial permitted configurations.",
+    "preparer": "site-publication-f1845c180fcb57c93f09c0f09cec501833c8e2cf",
+    "reviewer": "site-review-KkrpGnbf7WxruMUmpct0AmXsvS2jfYYL6L-2sYKVej0",
+    "source_sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163",
+    "target_digest": "d72a4848fb59dedfd9a1552a703a75bfd8b4bb7afcfb3c26e46b791557c2aae1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna M. Barry",
+      "P. G. Kevrekidis"
+    ],
+    "locator": "Section Three, subsection Two, Conjecture Three dot Two, page Five of the second arXiv version",
+    "path": "README.md",
+    "prior_credit": "Anna M. Barry and P. G. Kevrekidis posed the central symmetry conjecture for stationary configurations of their point vortex model.",
+    "revision": "f1845c180fcb57c93f09c0f09cec501833c8e2cf",
+    "sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163"
+  },
+  "source_digest": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163",
+  "sources": {
+    "README.md": {
+      "sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ omega : ℝ, 0 < omega →\n      ∀ (charge : Fin n → ℤ) (x y : Fin n → ℝ),\n        (∀ j, charge j ≠ 0) →\n        Function.Injective (fun j => (x j, y j)) →\n        let distanceSquared (j k : Fin n) : ℝ := (x j - x k) ^ 2 + (y j - y k) ^ 2\n        (∀ j : Fin n,\n          (-(charge j : ℝ) * omega * y j -\n            (Finset.univ.erase j).sum (fun k =>\n              (charge k : ℝ) * (y j - y k) / distanceSquared j k) = 0) ∧\n          ((charge j : ℝ) * omega * x j +\n            (Finset.univ.erase j).sum (fun k =>\n              (charge k : ℝ) * (x j - x k) / distanceSquared j k) = 0)) →\n        ∀ j : Fin n, ∃ k : Fin n, x k = -x j ∧ y k = -y j\n",
+    "state": "preparing",
+    "target_digest": "d72a4848fb59dedfd9a1552a703a75bfd8b4bb7afcfb3c26e46b791557c2aae1"
+  },
+  "target_id": "proposition"
+}
