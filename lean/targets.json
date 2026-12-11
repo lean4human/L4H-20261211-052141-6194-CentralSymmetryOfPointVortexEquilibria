@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052141-6194-CentralSymmetryOfPointVortexEquilibria",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether every equilibrium described below is centrally symmetric about the origin, as conjectured by Barry and Kevrekidis. In other words, must every vortex index $j$ have an index $k$ satisfying $(x_k,y_k)=(-x_j,-y_j)$?",
+          "title": "Central symmetry of point vortex equilibria",
+          "value": "The conjecture asks whether being an equilibrium forces a geometric symmetry of the entire vortex configuration."
+        },
+        "zh": {
+          "statement": "巴里和凯夫雷基迪斯猜想，下述系统的每个平衡构型都关于原点中心对称。这个猜想是否成立？也就是说，对每个点涡的指标 $j$，是否都存在指标 $k$，使得 $(x_k,y_k)=(-x_j,-y_j)$？",
+          "title": "点涡平衡构型的中心对称性",
+          "value": "该猜想询问平衡条件是否迫使整个点涡构型关于原点中心对称。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna M. Barry",
+          "P. G. Kevrekidis"
+        ],
+        "locator": "Section Three, subsection Two, Conjecture Three dot Two, page Five of the second arXiv version",
+        "path": "README.md",
+        "prior_credit": "Anna M. Barry and P. G. Kevrekidis posed the central symmetry conjecture for stationary configurations of their point vortex model.",
+        "revision": "f1845c180fcb57c93f09c0f09cec501833c8e2cf",
+        "sha256": "3d2187d102fc778e4124fbf8be8f9fffee4a58e82c0363b1f3d7c2053c6aa163"
+      },
+      "state": "preparing",
+      "target_digest": "d72a4848fb59dedfd9a1552a703a75bfd8b4bb7afcfb3c26e46b791557c2aae1"
+    }
+  }
 }
